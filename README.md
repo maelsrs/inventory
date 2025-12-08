@@ -9,7 +9,7 @@
 
 Fonctionnalites
 - Commandes `help`, `list`, `stock`, `purchase`, `use`, `close`
-- Stock procedural (`ItemType`, `ItemRarity`) et inventaire
+- Stock (`ItemType`, `ItemRarity`) et inventaire
 - Sauvegarde / chargement automatique dans `data/save.json`
 
 Prerequis
