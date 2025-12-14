@@ -8,8 +8,8 @@ public class Sword extends AbstractItem implements Damageable {
 
     @Override
     public void use() {
-        System.out.println("You swing the sword!");
-        System.out.println("It deals " + getDamage() + " damage.");
+        System.out.println("Vous utilisez votre épée !");
+        System.out.println("Elle inflige " + getDamage() + " points de dégâts.");
     }
 
     @Override

@@ -3,6 +3,7 @@ package fr.inventory.service;
 import fr.inventory.TerminalFacade;
 import fr.inventory.item.AbstractItem;
 import fr.inventory.item.type.ItemType;
+import fr.inventory.storage.StorageLocation;
 
 import java.util.HashMap;
 import java.util.Random;
@@ -19,26 +20,31 @@ public class StockService {
     public void populateInitialStock() {
         Random random = new Random();
         for (ItemType itemType : ItemType.values()) {
-            this.itemStock.put(itemType, random.nextInt(1,4));
+            this.itemStock.put(itemType, random.nextInt(1, 4));
         }
     }
 
-    public void removeStockAndAddToInventory(ItemType itemType, int quantity) {
+    public void removeStockAndAddToInventory(ItemType itemType, int quantity, StorageLocation destination) {
+        if (destination == null) {
+            destination = StorageLocation.PLAYER_BAG;
+        }
         if (this.hasInStock(itemType, quantity)) {
             this.removeStock(itemType, quantity);
             for (int i = 0; i < quantity; i++) {
                 AbstractItem item = this.facade.getFactory().createItem(itemType);
-                this.getFacade().getInventoryService().add(item);
+                this.getFacade().getInventoryService().add(item, destination);
             }
         }
     }
 
-
     public void displayStock() {
-        System.out.println("Current Stock:");
+        System.out.println("Stock actuel :");
         for (ItemType itemType : ItemType.values()) {
             int stock = this.getStock(itemType);
-            System.out.println("- " + itemType.name() + ": " + stock);
+            System.out.println("- " + itemType.getName()
+                    + " | Catégorie : " + itemType.getCategory().getLabel()
+                    + " | Sous-cat : " + itemType.getSubCategory().getLabel()
+                    + " | Qté : " + stock);
         }
     }
 
@@ -73,4 +79,5 @@ public class StockService {
     public TerminalFacade getFacade() {
         return facade;
     }
+
 }
